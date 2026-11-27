@@ -31,6 +31,8 @@ import NotFound from "./NotFound";
 import { RangePills } from "@/components/dashboard/RangePills";
 import { TrendLine } from "@/components/TrendLine";
 import { ProjectionSection } from "@/components/ProjectionSection";
+import { GetGroundPropertyPanel } from "@/components/getground/GetGroundPropertyPanel";
+import { getGroundLinkForProperty } from "@/lib/getground";
 
 export default function PropertyDetail() {
   const [, params] = useRoute<{ id: string }>("/property/:id");
@@ -80,12 +82,14 @@ export default function PropertyDetail() {
   }, [filteredHistory, property.capitalGrowth, property.capitalGrowthPct]);
 
   /* ----- Section tab navigation ----- */
+  const ground = getGroundLinkForProperty(property.id);
   const sectionIds = useMemo(() => {
     const ids = ["overview"];
+    if (ground) ids.push("getground");
     if (property.mortgagePlan) ids.push("payments");
     ids.push("performance", "income", "projection", "content");
     return ids;
-  }, [property.mortgagePlan]);
+  }, [property.mortgagePlan, Boolean(ground)]);
   const [activeSection, setActiveSection] = useState<string>("overview");
   const tabsRef = useRef<HTMLDivElement | null>(null);
 
@@ -169,8 +173,15 @@ export default function PropertyDetail() {
     rail.scrollTo({ left: target, behavior });
   };
 
+  useEffect(() => {
+    if (!window.location.search.includes("from=getground")) return;
+    const timer = window.setTimeout(() => scrollToSection("getground"), 90);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const tabLabels: Record<string, string> = {
     overview: "Overview",
+    getground: "GetGround",
     payments: "Payment Plan",
     performance: "Performance",
     income: "Income",
@@ -222,6 +233,14 @@ export default function PropertyDetail() {
             </p>
           </div>
         </div>
+
+        {ground && (
+          <GetGroundPropertyPanel
+            property={property}
+            link={ground.link}
+            profile={ground.profile}
+          />
+        )}
 
         <div
           className="glass glass--pad mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground animate-fade-up"

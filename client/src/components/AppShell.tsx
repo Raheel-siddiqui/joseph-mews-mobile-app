@@ -10,6 +10,7 @@ import {
   Calculator as CalculatorIcon,
 } from "lucide-react";
 import { LOGO_URL } from "@/lib/data";
+import { GetGroundMark } from "@/components/getground/GetGroundMark";
 import {
   getActiveUser,
   homePathForPersona,
@@ -126,7 +127,11 @@ export function AppShell({
 
         {showNav && (
           <nav className="app-tabbar" aria-label="Primary">
-            <div className="app-tabbar__bar">
+            <div
+              className={`app-tabbar__bar${
+                investorMode ? " app-tabbar__bar--partner" : ""
+              }`}
+            >
               {investorMode ? (
                 <>
                   <NavItem
@@ -162,6 +167,31 @@ export function AppShell({
                     icon={FileText}
                     active={location === "/documents"}
                   />
+                  <Link
+                    href="/getground"
+                    className="app-tabbar__item app-tabbar__partner tap"
+                    aria-label="GetGround"
+                    aria-current={
+                      location.startsWith("/getground") ? "page" : undefined
+                    }
+                  >
+                    <GetGroundMark
+                      className={`w-[1.125rem] h-[1.125rem] transition-colors ${
+                        location.startsWith("/getground")
+                          ? "text-primary"
+                          : "text-muted-foreground"
+                      }`}
+                    />
+                    <span
+                      className={`text-[11px] tracking-[0.1em] uppercase whitespace-nowrap transition-colors ${
+                        location.startsWith("/getground")
+                          ? "text-primary"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      GetGround
+                    </span>
+                  </Link>
                 </>
               ) : (
                 <>

@@ -23,6 +23,10 @@ import EmptyPortfolio from "./pages/preview/EmptyPortfolio";
 import EmptyDocuments from "./pages/preview/EmptyDocuments";
 import EmptyExplore from "./pages/preview/EmptyExplore";
 import EmptyCalculator from "./pages/preview/EmptyCalculator";
+import GetGroundPartner from "./pages/getground/Partner";
+import GetGroundSetup from "./pages/getground/Setup";
+import GetGroundLink from "./pages/getground/LinkAccount";
+import GetGroundReturn from "./pages/getground/Return";
 import { homePathForPersona, isInvestor } from "./lib/session";
 import { ComponentType, useEffect } from "react";
 import { toast } from "sonner";
@@ -54,6 +58,18 @@ function Router() {
       </Route>
       <Route path="/documents">
         {() => <InvestorOnly component={Documents} />}
+      </Route>
+      <Route path="/getground/setup">
+        {() => <InvestorOnly component={GetGroundSetup} />}
+      </Route>
+      <Route path="/getground/link">
+        {() => <InvestorOnly component={GetGroundLink} />}
+      </Route>
+      <Route path="/getground/return">
+        {() => <InvestorOnly component={GetGroundReturn} />}
+      </Route>
+      <Route path="/getground">
+        {() => <InvestorOnly component={GetGroundPartner} />}
       </Route>
       <Route path="/profile" component={Profile} />
       <Route path="/explore" component={Explore} />

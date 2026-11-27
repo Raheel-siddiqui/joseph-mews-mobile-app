@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { Camera, ChevronRight, Image as ImageIcon } from "lucide-react";
+import {
+  Camera,
+  ChevronRight,
+  Download,
+  Image as ImageIcon,
+} from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { ContactAdvisorSheet } from "@/components/ContactAdvisorSheet";
@@ -15,6 +20,8 @@ import {
 
 const LINKS = ["Terms & Conditions", "Privacy Policy", "Contact us"] as const;
 const GRADIENT_KEY = "jm_screen_gradient";
+const CURRENT_VERSION = "2.4.1";
+const LATEST_VERSION = "2.6.0";
 
 function readScreenGradient(): boolean {
   try {
@@ -66,6 +73,7 @@ export default function Profile() {
   const [, setLocation] = useLocation();
   const [advisorOpen, setAdvisorOpen] = useState(false);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [updateOpen, setUpdateOpen] = useState(false);
   const [photo, setPhoto] = useState(user.photo);
   const [gradientOn, setGradientOn] = useState(readScreenGradient);
   const galleryRef = useRef<HTMLInputElement>(null);
@@ -73,6 +81,13 @@ export default function Profile() {
 
   const soon = () => {
     window.dispatchEvent(new Event("toast-coming-soon"));
+  };
+
+  const startUpdate = () => {
+    setUpdateOpen(false);
+    toast("Update Mews One", {
+      description: "In the live app, this opens the App Store or Play Store.",
+    });
   };
 
   const logout = () => {
@@ -162,8 +177,29 @@ export default function Profile() {
           </button>
         </div>
 
+        <button
+          type="button"
+          onClick={() => setUpdateOpen(true)}
+          className="tap press glass glass--pad mt-6 flex w-full items-center gap-3.5 text-left"
+        >
+          <span className="icon-well h-9 w-9">
+            <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13px] font-medium leading-snug">
+              Update app
+            </span>
+            <span className="mt-0.5 block text-[11px] text-muted-foreground">
+              Version {LATEST_VERSION} is required
+            </span>
+          </span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-primary">
+            Required
+          </span>
+        </button>
+
         <div className="mt-8">
-          {LINKS.map((label) => (
+          {LINKS.map(label => (
             <button
               key={label}
               type="button"
@@ -196,6 +232,42 @@ export default function Profile() {
         </button>
       </div>
 
+      {updateOpen && (
+        <ModalShell
+          onClose={() => setUpdateOpen(false)}
+          title="Update required"
+        >
+          <div className="mb-5 flex justify-center">
+            <span className="icon-well h-12 w-12 rounded-full">
+              <Download className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+          </div>
+          <p className="text-center font-serif text-[1.35rem] leading-tight">
+            Please update the app
+          </p>
+          <p className="mx-auto mt-2 max-w-[300px] text-center text-[13px] leading-relaxed text-muted-foreground">
+            This version of Mews One is no longer supported. Update now to
+            enjoy the full experience of the app.
+          </p>
+          <div className="glass glass--pad mt-5 grid grid-cols-2 gap-3">
+            <div>
+              <p className="label-eyebrow">Current</p>
+              <p className="mt-1 font-serif text-lg tabular-nums">
+                {CURRENT_VERSION}
+              </p>
+            </div>
+            <div>
+              <p className="label-eyebrow">Latest</p>
+              <p className="mt-1 font-serif text-lg tabular-nums text-primary">
+                {LATEST_VERSION}
+              </p>
+            </div>
+          </div>
+          <button type="button" onClick={startUpdate} className="btn-gold mt-6">
+            Update app
+          </button>
+        </ModalShell>
+      )}
       {advisorOpen && (
         <ContactAdvisorSheet onClose={() => setAdvisorOpen(false)} />
       )}
@@ -245,7 +317,7 @@ export default function Profile() {
             type="file"
             accept="image/*"
             className="sr-only"
-            onChange={(event) => {
+            onChange={event => {
               const file = event.target.files?.[0];
               event.target.value = "";
               void onPhoto(file);
@@ -257,7 +329,7 @@ export default function Profile() {
             accept="image/*"
             capture="user"
             className="sr-only"
-            onChange={(event) => {
+            onChange={event => {
               const file = event.target.files?.[0];
               event.target.value = "";
               void onPhoto(file);
