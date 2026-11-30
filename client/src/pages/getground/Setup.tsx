@@ -101,29 +101,34 @@ export default function GetGroundSetup() {
           onBack={back}
           footer={<GgButton>Continue</GgButton>}
         >
-          <GgPlace
-            kicker="Property"
-            title={street(profile.matched.address)}
-            detail={locality(profile.matched.address)}
-          />
+          <div className="gg-shot">
+            <img src="/getground/aire-gardens.jpg" alt="" />
+            <div className="gg-shot__cap">
+              <p className="gg-kicker">Property</p>
+              <p className="gg-shot__title">{street(profile.matched.address)}</p>
+              <p className="gg-shot__detail">{locality(profile.matched.address)}</p>
+            </div>
+          </div>
           <GgSheet>
             <GgField label="Company name" defaultValue={profile.matched.name} />
           </GgSheet>
           <div className="gg-covers">
             <GgCover
               icon={BookOpen}
-              title="Included"
-              detail="The books, the tax, and a business account come with this company."
+              title="Included with the company"
+              detail="On GetGround Core this is £48 a month for one property, including VAT."
               points={[
-                "Corporation tax, annual accounts, and Making Tax Digital.",
+                "Limited company incorporation, then a company number.",
+                "Accounting, tax, self assessment, and Making Tax Digital.",
                 "A business account in the company’s name.",
-                "A company number, once incorporation is complete.",
+                "Free remortgage brokerage.",
               ]}
             />
           </div>
           <p className="gg-hint">
-            Lettings, management, and landlord insurance are on GetGround
-            Complete, not this step.
+            Complete is £198 a month for one property. It adds lettings and
+            management, landlord insurance, a dedicated consultant, and
+            quarterly portfolio reviews.
           </p>
         </GetGroundShell>
       )}

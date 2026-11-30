@@ -1,5 +1,4 @@
 import { Link, Redirect } from "wouter";
-import { Building2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { fmt, getProperty } from "@/lib/data";
 import {
@@ -42,19 +41,15 @@ export default function GetGroundReturn() {
           className="glass glass--pad mb-4 animate-fade-up"
           style={{ animationDelay: "60ms" }}
         >
-          <div className="flex items-center gap-3">
-            <span className="icon-well h-9 w-9">
-              <Building2 className="w-4 h-4" strokeWidth={1.5} />
-            </span>
-            <div className="min-w-0">
-              <p className="label-eyebrow text-primary">
-                {link.sharedMatched ? "Company" : "Not in the portfolio"}
-              </p>
-              <h2 className="font-serif text-[1.45rem] leading-none tracking-tight">
-                {company.name}
-              </h2>
-            </div>
-          </div>
+          <span className="gg-return-mark">
+            <img src="/getground/logo.svg" alt="GetGround" />
+          </span>
+          <p className="label-eyebrow mt-3 mb-2 text-primary">
+            {link.sharedMatched ? "Company" : "Not in the portfolio"}
+          </p>
+          <h2 className="font-serif text-[1.45rem] leading-none tracking-tight">
+            {company.name}
+          </h2>
           <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
             {company.address}
           </p>

@@ -1,4 +1,4 @@
-/** Original lockup for the prototype. Not GetGround’s real logo. */
+/** Small mark for the bottom tab. The real GetGround wordmark is used on their screens. */
 export function GetGroundMark({ className }: { className?: string }) {
   return (
     <svg

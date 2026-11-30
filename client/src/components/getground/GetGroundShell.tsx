@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import { ChevronLeft, type LucideIcon } from "lucide-react";
-import { GetGroundMark } from "@/components/getground/GetGroundMark";
 
 export function GetGroundShell({
   step,
@@ -28,8 +27,7 @@ export function GetGroundShell({
             Back
           </button>
           <span className="gg-brand">
-            <GetGroundMark />
-            GetGround
+            <img src="/getground/logo.svg" alt="GetGround" />
           </span>
           <span className="gg-step">
             {step} of {steps}

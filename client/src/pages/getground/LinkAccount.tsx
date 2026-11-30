@@ -88,7 +88,7 @@ export default function GetGroundLink() {
             <GgCover
               icon={Building2}
               title="Then your companies"
-              detail="You choose which companies Mews One can see."
+              detail="You choose which ones Mews One can see."
               points={[
                 `${profile.matched.name} matches ${home?.name ?? "this property"}.`,
                 `${profile.other.name} is not a Joseph Mews purchase.`,
@@ -126,24 +126,33 @@ export default function GetGroundLink() {
                     checked={on}
                     onChange={() => toggle(company.id)}
                   />
-                  <span className="gg-tick" aria-hidden="true" />
-                  <span className="gg-choice__body">
-                    <span className="gg-kicker">
-                      {matches ? "This property" : "Another company"}
+                  {matches && (
+                    <img
+                      className="gg-choice__photo"
+                      src="/getground/aire-gardens.jpg"
+                      alt=""
+                    />
+                  )}
+                  <span className="gg-choice__main">
+                    <span className="gg-tick" aria-hidden="true" />
+                    <span className="gg-choice__body">
+                      <span className="gg-kicker">
+                        {matches ? "This property" : "Another company"}
+                      </span>
+                      <span className="gg-choice__name">{company.name}</span>
+                      <span className="gg-choice__role">
+                        {matches
+                          ? `Shows on ${home?.name ?? "this Mews One property"}.`
+                          : "Stays off the portfolio."}
+                      </span>
+                      <ul className="gg-points">
+                        <li>{company.address}</li>
+                        <li>
+                          {company.tenancy} · {fmt.currency(company.rentReceived)}
+                          /mo · {company.number}
+                        </li>
+                      </ul>
                     </span>
-                    <span className="gg-choice__name">{company.name}</span>
-                    <span className="gg-choice__role">
-                      {matches
-                        ? `Shows on ${home?.name ?? "this Mews One property"}.`
-                        : "Stays off the portfolio."}
-                    </span>
-                    <ul className="gg-points">
-                      <li>{company.address}</li>
-                      <li>
-                        {company.tenancy} · {fmt.currency(company.rentReceived)}
-                        /mo · {company.number}
-                      </li>
-                    </ul>
                   </span>
                 </label>
               );
